@@ -1,0 +1,18 @@
+stages:
+  download:
+    cmd: curl -fLsS --retry 3 https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce -o ../common/olist.zip
+    outs:
+      - ../common/olist.zip
+  preprocess:
+    cmd: python ../common/preprocess.py
+    deps:
+      - ../common/prepare_fraud_dataset.py
+      - ../common/preprocess.py
+      - ../common/olist.zip
+    params:
+      - split.test_cutoff_date
+      - split.random_seed
+    outs:
+      - data/train_fraud.parquet
+      - data/test_fraud.parquet
+      - data/customer_features.parquet

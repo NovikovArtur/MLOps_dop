@@ -1,0 +1,43 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: curl -fLsS --retry 3
+      https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce
+      -o ../common/olist.zip
+    outs:
+    - path: ../common/olist.zip
+      hash: md5
+      md5: f2f3704ec08d55ef94fc2887bdc96472
+      size: 44717580
+  preprocess:
+    cmd: python ../common/preprocess.py
+    deps:
+    - path: ../common/olist.zip
+      hash: md5
+      md5: f2f3704ec08d55ef94fc2887bdc96472
+      size: 44717580
+    - path: ../common/prepare_fraud_dataset.py
+      hash: md5
+      md5: 14ff8c4a2755ed52d05bd1b4c79be317
+      size: 9170
+    - path: ../common/preprocess.py
+      hash: md5
+      md5: 80f53df12d8d4e5bcbb4800b845cc9ff
+      size: 3050
+    params:
+      params.yaml:
+        split.random_seed: 42
+        split.test_cutoff_date: '2018-01-01'
+    outs:
+    - path: data/customer_features.parquet
+      hash: md5
+      md5: 72fb6c71f3931a2b8764b34901b4dce0
+      size: 1679736
+    - path: data/test_fraud.parquet
+      hash: md5
+      md5: 4ff6baaf9c9a1afa6b0ed6d822127d98
+      size: 7435701
+    - path: data/train_fraud.parquet
+      hash: md5
+      md5: 48266c1b127e5fae80d98a6d71d0c014
+      size: 6236730

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+catboost_info/
+mlruns/
+mlartifacts/
+feature_store/data/
+dvc_pipeline/data/
+common/olist.zip
+.dvc/cache/
+.dvc/tmp/
+.dvc/config.local
+.DS_Store
+.idea/
+.env
+*.pyc
+mlflow.db*
